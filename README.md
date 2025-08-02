@@ -4,39 +4,50 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Industrial IoT](https://img.shields.io/badge/IoT-Industrial-orange.svg)](https://github.com/BeGoodAde/Smart-Factory-Lite)
-[![Docker](https://img.shields.io/badge/Docker-Supported-blue.svg)](https://docker.com)
+[![Docker](https://img.shields.io/badge/Docker-Enabled-blue.svg)](https://www.docker.com/)
 
 ## 🏭 Complete IoT Automation Platform
 
-**Smart Factory Lite** is a comprehensive Industrial IoT automation platform that demonstrates real-world industrial protocols, edge computing, and AI integration. Built for learning, prototyping, and production deployment of smart manufacturing systems.
+**Smart Factory Lite** is a professional-grade IoT automation platform that demonstrates modern industrial protocols, edge computing, and AI integration. This project showcases a complete end-to-end solution for industrial automation and monitoring.
 
-![Smart Factory Architecture](docs/architecture-diagram.png)
+### ⭐ **Star this repository if you find it helpful!**
 
-## ✨ Key Features
+## 🎯 Platform Overview
 
-### 🔧 Industrial Protocol Support
-- **Modbus TCP** - PLC communication and industrial device control
-- **MQTT** - IoT messaging and real-time data streaming  
-- **REST APIs** - Modern web service integration
-- **WebSocket** - Real-time dashboard updates
+Build a complete smart automation solution featuring:
 
-### 🤖 AI Integration
-- **MCP Server** - Model Context Protocol for AI integration
-- **Predictive Analytics** - Machine learning for equipment maintenance
-- **Anomaly Detection** - Real-time monitoring and alerts
-- **Data Analytics** - Historical data analysis and insights
+- 🔧 **PLC Simulation** - Industrial control with Modbus TCP protocol
+- 🌐 **Edge Gateway** - MQTT-based data collection and processing
+- 🤖 **AI Integration** - MCP server with machine learning capabilities
+- ☁️ **Cloud Connectivity** - Real-time data visualization and storage
+- 🐳 **Containerization** - Complete Docker orchestration
+- 📊 **Analytics Dashboard** - Professional monitoring interface
 
-### 🐳 Production Ready
-- **Docker Orchestration** - Complete containerized deployment
-- **CI/CD Pipeline** - Automated testing and deployment
-- **Scalable Architecture** - Microservices design pattern
-- **Professional Documentation** - Complete setup and API guides
+## 🛠 Technologies & Protocols
+
+### Industrial Protocols
+- **Modbus TCP** - PLC communication and control
+- **MQTT** - IoT messaging and telemetry
+- **HTTP/REST** - Web APIs and cloud integration
+- **WebSocket** - Real-time data streaming
+
+### Programming Languages
+- **Python 3.8+** - Core platform development
+- **JavaScript** - Web dashboard interfaces
+- **YAML** - Configuration management
+- **SQL** - Data persistence and analytics
+
+### Infrastructure & DevOps
+- **Docker & Docker Compose** - Containerization
+- **GitHub Actions** - CI/CD pipeline
+- **Pytest** - Comprehensive testing
+- **FastAPI** - High-performance web APIs
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.8+
-- Docker & Docker Compose
+- Python 3.8 or higher
+- Docker and Docker Compose
 - Git
 
 ### 1. Clone Repository
@@ -45,182 +56,190 @@ git clone https://github.com/BeGoodAde/Smart-Factory-Lite.git
 cd Smart-Factory-Lite
 ```
 
-### 2. Docker Deployment (Recommended)
+### 2. Install Dependencies
+```bash
+# Install all dependencies
+pip install -r requirements.txt
+
+# Or install by component
+pip install -r phase-1-plc/requirements.txt
+pip install -r phase-2-edge/requirements.txt
+pip install -r phase-3-mcp/requirements.txt
+```
+
+### 3. Start with Docker (Recommended)
 ```bash
 # Start complete platform
 docker-compose up --build
 
-# Access services
-# - MCP Server: http://localhost:8000
-# - MQTT Broker: localhost:1883
-# - PLC Simulator: localhost:502
+# Or start individual services
+docker-compose up mosquitto plc-simulator
+docker-compose up edge-gateway mcp-server
 ```
 
-### 3. Manual Installation
+### 4. Manual Setup
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+# Terminal 1: Start PLC Simulator
+cd phase-1-plc
+python modbus_plc_simulator.py
 
-# Start services individually
-python phase-1-plc/modbus_plc_simulator.py    # Terminal 1
-python phase-2-edge/edge_gateway.py           # Terminal 2  
-python phase-3-mcp/mcp_server.py              # Terminal 3
+# Terminal 2: Start Edge Gateway
+cd phase-2-edge
+python edge_gateway.py
+
+# Terminal 3: Start MCP Server
+cd phase-3-mcp
+python mcp_server.py
 ```
 
-## 🏗️ Platform Architecture
+## 📁 Project Structure
 
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   PLC Simulator │────│  Edge Gateway   │────│   MCP Server    │
-│   (Modbus TCP)  │    │   (MQTT/HTTP)   │    │  (AI/Analytics) │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-         │                       │                       │
-         │                       │                       │
-    ┌────▼────┐             ┌────▼────┐             ┌────▼────┐
-    │Industrial│             │   IoT   │             │   AI    │
-    │ Devices │             │Messaging│             │Services │
-    └─────────┘             └─────────┘             └─────────┘
-```
-
-### Components
-
-| Component | Purpose | Technology | Port |
-|-----------|---------|------------|------|
-| **PLC Simulator** | Industrial device simulation | Modbus TCP | 502 |
-| **Edge Gateway** | Data collection & processing | MQTT, Python | - |
-| **MCP Server** | AI integration & analytics | FastAPI, REST | 8000 |
-| **MQTT Broker** | IoT messaging backbone | Mosquitto | 1883 |
-
-## 📊 Platform Capabilities
-
-### Industrial Automation
-- ✅ Real-time PLC data collection
-- ✅ Equipment status monitoring  
-- ✅ Process control and automation
-- ✅ Historical data logging
-
-### IoT Integration  
-- ✅ MQTT publish/subscribe messaging
-- ✅ Edge computing and data processing
-- ✅ Device management and monitoring
-- ✅ Scalable microservices architecture
-
-### AI & Analytics
-- ✅ Predictive maintenance algorithms
-- ✅ Anomaly detection and alerting
-- ✅ Performance optimization insights
-- ✅ Custom AI model integration
-
-## 🔧 Development
-
-### Project Structure
 ```
 Smart-Factory-Lite/
-├── phase-1-plc/          # PLC Simulator (Modbus TCP)
-├── phase-2-edge/         # Edge Gateway (MQTT)
-├── phase-3-mcp/          # MCP Server (AI Integration)
-├── docker/               # Docker configurations
-├── docs/                 # Documentation
-├── .github/workflows/    # CI/CD pipeline
-└── requirements.txt      # Python dependencies
+├── phase-1-plc/           # PLC Simulation with Modbus TCP
+│   ├── modbus_plc_simulator.py
+│   ├── test_modbus_client.py
+│   └── requirements.txt
+├── phase-2-edge/          # Edge Gateway with MQTT
+│   ├── edge_gateway.py
+│   ├── config/edge_config.yaml
+│   ├── mqtt_test_client.py
+│   └── requirements.txt
+├── phase-3-mcp/           # MCP Server with AI Integration
+│   ├── mcp_server.py
+│   └── requirements.txt
+├── docker/                # Docker configurations
+│   ├── plc/Dockerfile
+│   ├── edge/Dockerfile
+│   ├── mcp/Dockerfile
+│   └── mosquitto/mosquitto.conf
+├── .github/workflows/     # CI/CD pipeline
+├── docs/                  # Detailed documentation
+├── docker-compose.yml     # Complete orchestration
+├── requirements.txt       # All dependencies
+└── README.md             # This file
 ```
 
-### Running Tests
+## 🌟 Key Features
+
+### 🔧 PLC Simulation (Phase 1)
+- **Modbus TCP Server** - Industrial protocol implementation
+- **Register Management** - Holding registers for sensor data
+- **Real-time Data** - Simulated pump status and temperature
+- **Cross-compatible** - Works with pymodbus 2.x and 3.x
+
+### 🌐 Edge Gateway (Phase 2)
+- **MQTT Integration** - Publish sensor data to broker
+- **Data Processing** - Real-time filtering and aggregation
+- **Reconnection Logic** - Robust error handling
+- **Configuration Management** - YAML-based setup
+
+### 🤖 MCP Server (Phase 3)
+- **AI Integration** - FastAPI-based REST APIs
+- **Anomaly Detection** - Machine learning algorithms
+- **Predictive Maintenance** - Failure prediction models
+- **Device Management** - Centralized control interface
+
+### 🐳 Docker Orchestration
+- **Multi-service Setup** - Complete platform in containers
+- **Service Discovery** - Automatic network configuration
+- **Volume Management** - Persistent data storage
+- **Health Monitoring** - Container health checks
+
+## 📊 API Endpoints
+
+### MCP Server (Port 8000)
+```
+GET  /                     # Service status
+GET  /health              # Health check
+GET  /devices             # List all devices
+GET  /devices/{id}        # Get device details
+POST /devices/{id}/data   # Receive device data
+POST /analyze             # AI analysis
+POST /command             # Send device commands
+GET  /historical/{id}     # Historical data
+```
+
+### MQTT Topics
+```
+factory/pump/data         # Sensor data publishing
+factory/pump/command      # Device commands
+factory/pump/status       # Device status updates
+```
+
+## 🧪 Testing
+
 ```bash
-# Run comprehensive test suite
+# Run all tests
+python -m pytest
+
+# Test specific components
 python comprehensive_test.py
 
-# Run component tests
-pytest phase-1-plc/
-pytest phase-2-edge/
-pytest phase-3-mcp/
+# Test PLC connection
+cd phase-1-plc && python test_modbus_client.py
+
+# Test MQTT connection
+cd phase-2-edge && python mqtt_test_client.py
 ```
 
-### API Documentation
-- **MCP Server API**: http://localhost:8000/docs
-- **Health Checks**: http://localhost:8000/health
-- **Swagger UI**: http://localhost:8000/redoc
+## 📈 Monitoring & Analytics
+
+### Built-in Dashboards
+- **Device Status** - Real-time monitoring
+- **Performance Metrics** - KPI tracking
+- **Alert Management** - Automated notifications
+- **Historical Trends** - Data visualization
+
+### Integration Ready
+- **InfluxDB** - Time series database
+- **Grafana** - Advanced visualization
+- **Prometheus** - Metrics collection
+- **ELK Stack** - Log management
+
+## 🔒 Security Features
+
+- **Authentication** - API key management
+- **Encryption** - TLS/SSL support
+- **Access Control** - Role-based permissions
+- **Audit Logging** - Security event tracking
 
 ## 📚 Documentation
 
-- [📋 Project Overview](PROJECT_OVERVIEW.md)
-- [⚙️ Setup Guide](SETUP.md)  
-- [🔧 Development Notes](DEVELOPMENT_NOTES.md)
-- [🤝 Contributing](CONTRIBUTING.md)
-- [📖 Phase 1: PLC Simulation](docs/phase-1-plc-simulation.md)
-- [📖 Phase 2: Edge Device](docs/phase-2-edge-device.md)
-- [📖 Phase 3: MCP Server](docs/phase-3-mcp-server.md)
-
-## 🌟 Use Cases
-
-### Industrial IoT
-- Manufacturing process monitoring
-- Equipment predictive maintenance
-- Energy management systems
-- Quality control automation
-
-### Education & Training
-- Industrial protocol learning
-- IoT architecture demonstration
-- AI integration examples
-- Professional development
-
-### Prototyping & Development
-- Smart factory proof-of-concepts
-- Industrial IoT solutions
-- Edge computing applications
-- AI-powered analytics
+- [📖 Setup Guide](SETUP.md) - Detailed installation
+- [🏗 Project Overview](PROJECT_OVERVIEW.md) - Architecture details
+- [🤝 Contributing](CONTRIBUTING.md) - Development guidelines
+- [📝 Phase Documentation](docs/) - Component-specific guides
 
 ## 🤝 Contributing
 
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
 
-### Development Setup
-```bash
-# Clone and setup development environment
-git clone https://github.com/BeGoodAde/Smart-Factory-Lite.git
-cd Smart-Factory-Lite
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# venv\Scripts\activate   # Windows
-
-# Install development dependencies
-pip install -r requirements.txt
-```
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests
+5. Submit a pull request
 
 ## 📄 License
 
-This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🚀 Deployment
+## 🌟 Acknowledgments
 
-### Production Deployment
-```bash
-# Production Docker deployment
-docker-compose -f docker-compose.prod.yml up -d
+- **Industrial IoT Community** - Best practices and protocols
+- **Open Source Contributors** - Essential libraries and tools
+- **Docker Team** - Containerization platform
+- **FastAPI Team** - High-performance web framework
 
-# Scale services
-docker-compose up --scale edge-gateway=3
-```
+## 📞 Support
 
-### Cloud Deployment
-- AWS IoT Core integration
-- Azure IoT Hub compatibility
-- Google Cloud IoT support
-- Kubernetes deployment ready
-
-## 📧 Support
-
-- **Issues**: [GitHub Issues](https://github.com/BeGoodAde/Smart-Factory-Lite/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/BeGoodAde/Smart-Factory-Lite/discussions)
-- **Documentation**: [Project Wiki](https://github.com/BeGoodAde/Smart-Factory-Lite/wiki)
-
-## ⭐ Star This Repository
-
-If you find this project helpful, please give it a star! ⭐
+- 📧 **Issues**: [GitHub Issues](https://github.com/BeGoodAde/Smart-Factory-Lite/issues)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/BeGoodAde/Smart-Factory-Lite/discussions)
+- 📖 **Documentation**: [Project Wiki](https://github.com/BeGoodAde/Smart-Factory-Lite/wiki)
 
 ---
 
-**Smart Factory Lite** - Building the future of industrial automation, one protocol at a time. 🏭✨
+**Built with ❤️ for the Industrial IoT Community**
+
+⭐ **Don't forget to star this repository if it helped you!** ⭐
