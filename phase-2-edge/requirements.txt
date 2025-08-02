@@ -1,9 +1,0 @@
-# Phase 2 Edge Gateway Requirements
-# Compatible with both pymodbus 2.x and 3.x versions
-pymodbus>=2.5.0,<4.0.0
-paho-mqtt>=1.6.0
-pyyaml>=6.0
-requests>=2.31.0dbus>=3.0.0
-paho-mqtt>=1.6.0
-pyyaml>=6.0
-requests>=2.28.0

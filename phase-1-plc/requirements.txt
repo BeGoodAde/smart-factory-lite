@@ -1,6 +1,0 @@
-# Phase 1 PLC Simulator Requirements
-# Compatible with both pymodbus 2.x and 3.x versions
-pymodbus>=2.5.0,<4.0.0
-paho-mqtt>=1.6.0
-flask>=2.3.0
-influxdb-client>=1.37.0
