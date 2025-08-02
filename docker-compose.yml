@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # MQTT Broker
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: smart_factory_mqtt
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./docker/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    restart: unless-stopped
+    networks:
+      - smart_factory
+
+  # PLC Simulator
+  plc-simulator:
+    build:
+      context: ./phase-1-plc
+      dockerfile: ../docker/plc/Dockerfile
+    container_name: smart_factory_plc
+    ports:
+      - "502:502"
+    environment:
+      - PLC_HOST=0.0.0.0
+      - PLC_PORT=502
+    restart: unless-stopped
+    networks:
+      - smart_factory
+
+  # Edge Gateway
+  edge-gateway:
+    build:
+      context: ./phase-2-edge
+      dockerfile: ../docker/edge/Dockerfile
+    container_name: smart_factory_edge
+    depends_on:
+      - mosquitto
+      - plc-simulator
+    environment:
+      - MODBUS_HOST=plc-simulator
+      - MODBUS_PORT=502
+      - MQTT_HOST=mosquitto
+      - MQTT_PORT=1883
+    restart: unless-stopped
+    networks:
+      - smart_factory
+
+  # MCP Server
+  mcp-server:
+    build:
+      context: ./phase-3-mcp
+      dockerfile: ../docker/mcp/Dockerfile
+    container_name: smart_factory_mcp
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+    restart: unless-stopped
+    networks:
+      - smart_factory
+
+networks:
+  smart_factory:
+    driver: bridge
+
+volumes:
+  mqtt_data:
+    driver: local

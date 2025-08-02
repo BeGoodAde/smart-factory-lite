@@ -1,0 +1,7 @@
+# MCP Server Dependencies
+# Model Context Protocol server for AI integration
+
+fastapi>=0.104.1
+uvicorn[standard]>=0.24.0
+pydantic>=2.4.2
+python-multipart>=0.0.6
