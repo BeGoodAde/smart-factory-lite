@@ -1,0 +1,96 @@
+version: '3.8'
+
+services:
+  # MQTT Broker
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: smart-factory-mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./docker/mosquitto/config:/mosquitto/config
+      - ./docker/mosquitto/data:/mosquitto/data
+      - ./docker/mosquitto/log:/mosquitto/log
+    restart: unless-stopped
+    networks:
+      - smart-factory
+
+  # InfluxDB for time-series data storage
+  influxdb:
+    image: influxdb:2.7
+    container_name: smart-factory-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - INFLUXDB_DB=factory_data
+      - INFLUXDB_ADMIN_USER=admin
+      - INFLUXDB_ADMIN_PASSWORD=smartfactory123
+      - INFLUXDB_USER=factory_user
+      - INFLUXDB_USER_PASSWORD=factory_pass
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
+    restart: unless-stopped
+    networks:
+      - smart-factory
+
+  # Grafana for data visualization
+  grafana:
+    image: grafana/grafana:latest
+    container_name: smart-factory-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=smartfactory123
+      - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-simple-json-datasource
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning
+    restart: unless-stopped
+    networks:
+      - smart-factory
+    depends_on:
+      - influxdb
+
+  # Redis for caching and real-time data
+  redis:
+    image: redis:7-alpine
+    container_name: smart-factory-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - smart-factory
+
+  # Node-RED for visual flow programming (optional)
+  node-red:
+    image: nodered/node-red:latest
+    container_name: smart-factory-nodered
+    ports:
+      - "1880:1880"
+    volumes:
+      - node_red_data:/data
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
+    networks:
+      - smart-factory
+    depends_on:
+      - mosquitto
+
+volumes:
+  influxdb_data:
+  influxdb_config:
+  grafana_data:
+  redis_data:
+  node_red_data:
+
+networks:
+  smart-factory:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

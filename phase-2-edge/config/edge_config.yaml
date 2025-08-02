@@ -1,0 +1,34 @@
+modbus:
+  host: "127.0.0.1"
+  port: 502
+  slave_id: 1
+  registers:
+    pump_status:
+      address: 0
+      type: "holding"
+    pump_temperature:
+      address: 1
+      type: "holding"
+      scale: 0.1  # Divide by 10 to get actual temperature
+
+mqtt:
+  broker_host: "127.0.0.1"
+  broker_port: 1883
+  username: null  # Set if your broker requires authentication
+  password: null
+  topics:
+    data: "factory/pump/data"
+    command: "factory/pump/command"
+    status: "factory/pump/status"
+  client_id: "edge_gateway_001"
+
+edge:
+  device_id: "edge_gateway_001"
+  location: "factory_floor"
+  read_interval: 5  # seconds
+  reconnect_delay: 10  # seconds
+  max_retries: 3
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
