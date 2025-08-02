@@ -6,7 +6,14 @@ import logging
 import threading
 from datetime import datetime
 from typing import Dict, Any, Optional
-from pymodbus.client.tcp import ModbusTcpClient
+
+try:
+    # Try newer pymodbus version (3.x+)
+    from pymodbus.client import ModbusTcpClient
+except ImportError:
+    # Fallback to older pymodbus version (2.x)
+    from pymodbus.client.tcp import ModbusTcpClient
+
 import paho.mqtt.client as mqtt
 from dataclasses import dataclass
 

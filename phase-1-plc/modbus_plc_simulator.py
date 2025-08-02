@@ -1,7 +1,15 @@
 # modbus_plc_simulator.py
-from pymodbus.server.sync import StartTcpServer
-from pymodbus.device import ModbusDeviceIdentification
-from pymodbus.datastore import ModbusSequentialDataBlock, ModbusSlaveContext, ModbusServerContext
+try:
+    # Try newer pymodbus version (3.x+)
+    from pymodbus.server import StartTcpServer
+    from pymodbus.device import ModbusDeviceIdentification
+    from pymodbus.datastore import ModbusSequentialDataBlock, ModbusSlaveContext, ModbusServerContext
+except ImportError:
+    # Fallback to older pymodbus version (2.x)
+    from pymodbus.server.sync import StartTcpServer
+    from pymodbus.device import ModbusDeviceIdentification
+    from pymodbus.datastore import ModbusSequentialDataBlock, ModbusSlaveContext, ModbusServerContext
+
 import threading
 import time
 import random

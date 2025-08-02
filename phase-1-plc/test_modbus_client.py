@@ -1,5 +1,11 @@
 # test_modbus_client.py
-from pymodbus.client.sync import ModbusTcpClient
+try:
+    # Try newer pymodbus version (3.x+)
+    from pymodbus.client import ModbusTcpClient
+except ImportError:
+    # Fallback to older pymodbus version (2.x)
+    from pymodbus.client.sync import ModbusTcpClient
+
 import time
 
 def test_modbus_connection():
