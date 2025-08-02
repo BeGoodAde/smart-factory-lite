@@ -1,71 +1,123 @@
 version: '3.8'
 
 services:
-  # MQTT Broker
+  # MQTT Broker - Eclipse Mosquitto
   mosquitto:
     image: eclipse-mosquitto:2.0
-    container_name: smart_factory_mqtt
+    container_name: smart-factory-mosquitto
+    restart: unless-stopped
     ports:
-      - "1883:1883"
-      - "9001:9001"
+      - "1883:1883"  # MQTT
+      - "9001:9001"  # WebSocket
     volumes:
       - ./docker/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
-    restart: unless-stopped
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_logs:/mosquitto/log
     networks:
-      - smart_factory
+      - smart-factory-network
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -t '$$SYS/broker/uptime' -C 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
   # PLC Simulator
   plc-simulator:
     build:
-      context: ./phase-1-plc
-      dockerfile: ../docker/plc/Dockerfile
-    container_name: smart_factory_plc
-    ports:
-      - "502:502"
-    environment:
-      - PLC_HOST=0.0.0.0
-      - PLC_PORT=502
+      context: .
+      dockerfile: docker/plc/Dockerfile
+    container_name: smart-factory-plc
     restart: unless-stopped
+    ports:
+      - "502:502"  # Modbus TCP
+    environment:
+      - MODBUS_HOST=0.0.0.0
+      - MODBUS_PORT=502
     networks:
-      - smart_factory
+      - smart-factory-network
+    depends_on:
+      - mosquitto
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import socket; s=socket.socket(); s.connect((\"localhost\", 502)); s.close()'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
   # Edge Gateway
   edge-gateway:
     build:
-      context: ./phase-2-edge
-      dockerfile: ../docker/edge/Dockerfile
-    container_name: smart_factory_edge
-    depends_on:
-      - mosquitto
-      - plc-simulator
-    environment:
-      - MODBUS_HOST=plc-simulator
-      - MODBUS_PORT=502
-      - MQTT_HOST=mosquitto
-      - MQTT_PORT=1883
+      context: .
+      dockerfile: docker/edge/Dockerfile
+    container_name: smart-factory-edge
     restart: unless-stopped
+    environment:
+      - PLC_HOST=plc-simulator
+      - PLC_PORT=502
+      - MQTT_BROKER=mosquitto
+      - MQTT_PORT=1883
+    volumes:
+      - ./phase-2-edge/config:/app/config
+      - edge_logs:/app/logs
     networks:
-      - smart_factory
+      - smart-factory-network
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      plc-simulator:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import requests; requests.get(\"http://localhost:8001/health\", timeout=5)'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
-  # MCP Server
+  # MCP Server with AI Integration
   mcp-server:
     build:
-      context: ./phase-3-mcp
-      dockerfile: ../docker/mcp/Dockerfile
-    container_name: smart_factory_mcp
-    ports:
-      - "8000:8000"
-    environment:
-      - HOST=0.0.0.0
-      - PORT=8000
+      context: .
+      dockerfile: docker/mcp/Dockerfile
+    container_name: smart-factory-mcp
     restart: unless-stopped
+    ports:
+      - "8000:8000"  # FastAPI
+    environment:
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=8000
+      - MQTT_BROKER=mosquitto
+      - MQTT_PORT=1883
+    volumes:
+      - mcp_data:/app/data
+      - mcp_logs:/app/logs
     networks:
-      - smart_factory
+      - smart-factory-network
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      edge-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import requests; requests.get(\"http://localhost:8000/health\", timeout=5)'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
-networks:
-  smart_factory:
-    driver: bridge
-
+# Named volumes for persistent data
 volumes:
-  mqtt_data:
+  mosquitto_data:
     driver: local
+  mosquitto_logs:
+    driver: local
+  edge_logs:
+    driver: local
+  mcp_data:
+    driver: local
+  mcp_logs:
+    driver: local
+
+# Custom network for service communication
+networks:
+  smart-factory-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

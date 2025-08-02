@@ -1,0 +1,115 @@
+# Smart Factory Lite Edge Gateway Configuration
+# YAML configuration for IoT data collection and MQTT integration
+
+# PLC Connection Settings
+plc:
+  host: "localhost"
+  port: 502
+  timeout: 5
+  retry_interval: 10
+  connection_retries: 3
+
+# MQTT Broker Settings
+mqtt:
+  broker: "localhost"
+  port: 1883
+  keepalive: 60
+  client_id: "smart_factory_edge_gateway"
+  username: null  # Set if broker requires authentication
+  password: null  # Set if broker requires authentication
+  
+  # MQTT Topics
+  topics:
+    data: "factory/pump/data"
+    status: "factory/pump/status" 
+    commands: "factory/pump/command"
+    alerts: "factory/pump/alerts"
+    diagnostics: "factory/diagnostics"
+
+# Data Collection Settings
+data_collection:
+  interval: 5  # seconds between readings
+  batch_size: 10  # number of readings to batch before processing
+  enable_filtering: true
+  change_threshold: 0.1  # minimum change percentage to trigger update
+  enable_compression: false
+  data_retention_hours: 24
+
+# Modbus Register Mapping
+registers:
+  # Holding Registers (Read/Write) 
+  holding:
+    pump_1_status: 0      # 0 = OFF, 1 = ON
+    pump_1_speed: 1       # Speed percentage (0-100)
+    pump_2_status: 2      # 0 = OFF, 1 = ON
+    pump_2_speed: 3       # Speed percentage (0-100)
+    system_mode: 4        # 0 = Manual, 1 = Auto
+    alarm_reset: 5        # Write 1 to reset alarms
+    
+  # Input Registers (Read Only)
+  input:
+    pump_1_temp: 10       # Temperature in Celsius * 10
+    pump_1_pressure: 11   # Pressure in bar * 100
+    pump_2_temp: 12       # Temperature in Celsius * 10
+    pump_2_pressure: 13   # Pressure in bar * 100
+    system_temp: 14       # System temperature * 10
+    flow_rate: 15         # Flow rate in L/min * 10
+    power_consumption: 16 # Power consumption in watts
+    alarm_status: 17      # Alarm status bit field
+
+# Edge Processing Settings
+processing:
+  enable_analytics: true
+  enable_anomaly_detection: true
+  anomaly_threshold: 2.0  # standard deviations
+  enable_predictive_maintenance: false
+  
+  # Data validation
+  validation:
+    temperature_min: -20  # Celsius
+    temperature_max: 100  # Celsius
+    pressure_min: 0       # bar
+    pressure_max: 10      # bar
+    flow_rate_min: 0      # L/min
+    flow_rate_max: 200    # L/min
+
+# Alert Configuration
+alerts:
+  enable_alerts: true
+  alert_levels:
+    - name: "high_temperature"
+      condition: "temperature > 80"
+      severity: "warning"
+      cooldown: 300  # seconds
+    - name: "low_pressure"
+      condition: "pressure < 0.5"
+      severity: "critical"
+      cooldown: 60
+    - name: "pump_failure"
+      condition: "pump_status == 1 AND flow_rate < 5"
+      severity: "critical"
+      cooldown: 30
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  enable_file_logging: true
+  log_file: "logs/edge_gateway.log"
+  max_file_size: "10MB"
+  backup_count: 5
+  
+# Security Settings
+security:
+  enable_encryption: false
+  certificate_path: null
+  private_key_path: null
+  enable_authentication: false
+  api_key: null
+
+# Performance Settings
+performance:
+  max_concurrent_connections: 10
+  connection_pool_size: 5
+  timeout_seconds: 30
+  enable_compression: false
+  buffer_size: 1024
