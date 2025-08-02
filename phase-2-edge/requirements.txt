@@ -1,0 +1,24 @@
+# Smart Factory Lite - Edge Gateway Dependencies
+# MQTT and Modbus integration for IoT edge computing
+
+# Modbus TCP client (supports both 2.x and 3.x versions)
+pymodbus>=2.5.3,<4.0.0
+
+# MQTT client for IoT messaging
+paho-mqtt>=1.6.1
+
+# Configuration management
+pyyaml>=6.0
+
+# Data processing and JSON handling
+pandas>=1.5.0
+numpy>=1.21.0
+
+# Logging and monitoring
+coloredlogs>=15.0
+
+# HTTP requests for API calls
+requests>=2.28.0
+
+# Threading and async support
+asyncio-mqtt>=0.11.0

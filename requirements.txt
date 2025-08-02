@@ -1,0 +1,104 @@
+# Smart Factory Lite IoT Automation Platform
+# Complete dependency list for all components
+
+# ==========================================
+# CORE INDUSTRIAL PROTOCOLS
+# ==========================================
+
+# Modbus TCP protocol (PLC communication)
+pymodbus>=2.5.3,<4.0.0
+
+# MQTT messaging (IoT communication)  
+paho-mqtt>=1.6.1
+
+# Serial communication support
+pyserial>=3.5
+
+# ==========================================
+# WEB SERVICES & APIs
+# ==========================================
+
+# FastAPI for MCP server and REST APIs
+fastapi>=0.104.1
+uvicorn[standard]>=0.24.0
+pydantic>=2.4.2
+python-multipart>=0.0.6
+
+# HTTP client for API calls
+requests>=2.28.0
+
+# ==========================================
+# DATA PROCESSING & ANALYTICS
+# ==========================================
+
+# Data manipulation and analysis
+pandas>=1.5.0
+numpy>=1.21.0
+
+# Time series data handling
+influxdb-client>=1.36.0
+
+# ==========================================
+# CONFIGURATION & LOGGING
+# ==========================================
+
+# YAML configuration files
+pyyaml>=6.0
+
+# Enhanced logging
+coloredlogs>=15.0
+
+# ==========================================
+# ASYNC & THREADING
+# ==========================================
+
+# Asynchronous MQTT support
+asyncio-mqtt>=0.11.0
+
+# Background task processing
+celery>=5.2.0
+
+# ==========================================
+# TESTING & DEVELOPMENT
+# ==========================================
+
+# Testing framework
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+
+# Code quality
+black>=22.0.0
+flake8>=5.0.0
+
+# ==========================================
+# OPTIONAL: ADVANCED FEATURES
+# ==========================================
+
+# Machine learning for predictive analytics
+scikit-learn>=1.1.0
+
+# Time series forecasting
+statsmodels>=0.13.0
+
+# Database connectivity
+sqlalchemy>=1.4.0
+psycopg2-binary>=2.9.0
+
+# Redis for caching
+redis>=4.3.0
+
+# ==========================================
+# INSTALLATION NOTES
+# ==========================================
+# 
+# Install all dependencies:
+# pip install -r requirements.txt
+#
+# Install by component:
+# pip install -r phase-1-plc/requirements.txt
+# pip install -r phase-2-edge/requirements.txt  
+# pip install -r phase-3-mcp/requirements.txt
+#
+# Docker installation:
+# docker-compose up --build
+#
