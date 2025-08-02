@@ -1,0 +1,271 @@
+# Smart Factory Lite IoT Automation Platform
+# Comprehensive .gitignore for Python IoT Projects
+
+# ===== Python =====
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ===== IDEs & Editors =====
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# PyCharm
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Spyder
+.spyderproject
+.spyproject
+
+# Rope
+.ropeproject
+
+# ===== Operating Systems =====
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+
+# ===== IoT & Industrial Specific =====
+# Configuration files with secrets
+config/secrets.yaml
+config/production.yaml
+config/*.key
+config/*.pem
+config/*.crt
+
+# Device-specific configurations
+device_configs/
+calibration_data/
+*.calibration
+
+# Sensor data files
+sensor_data/
+data_logs/
+*.csv
+*.tsv
+*.log
+logs/
+
+# PLC specific
+plc_backup/
+*.bak
+*.backup
+
+# ===== Docker & Containers =====
+# Docker volumes
+docker_volumes/
+.docker/
+
+# Container logs
+*.container.log
+
+# ===== Database Files =====
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# Database dumps
+*.sql
+*.dump
+
+# ===== Network & Security =====
+# SSL certificates
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+
+# SSH keys
+id_rsa*
+id_dsa*
+id_ed25519*
+known_hosts
+
+# ===== Application Specific =====
+# FastAPI
+.env.local
+.env.production
+
+# MQTT credentials
+mqtt_credentials.json
+broker_config.json
+
+# Modbus configurations
+modbus_devices.json
+device_registry.json
+
+# Application logs
+app.log
+error.log
+debug.log
+access.log
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+.temp/
+
+# Cache directories
+.cache/
+cache/
+
+# ===== CI/CD & Deployment =====
+# GitHub Actions
+.github/secrets/
+
+# Deployment artifacts
+deploy/
+deployment/
+*.tar.gz
+*.zip
+
+# Environment variables
+.env.development
+.env.staging
+.env.production
+.env.test
+
+# ===== Documentation Build =====
+# Sphinx documentation
+docs/_build/
+
+# mkdocs documentation
+/site
+
+# ===== Backup & Archive Files =====
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+
+# ===== Node.js (for dashboard) =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== Monitoring & Analytics =====
+# Grafana
+grafana_data/
+prometheus_data/
+influxdb_data/
+
+# Performance monitoring
+*.perf
+*.prof
+*.trace
+
+# ===== Development Tools =====
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# Black formatter
+.black
+
+# isort
+.isort.cfg
+
+# ===== Project Specific =====
+# Smart Factory Lite specific ignores
+factory_data/
+production_logs/
+maintenance_records/
+device_diagnostics/
+system_backups/
