@@ -1,4 +1,6 @@
-# Dockerfile for PLC Simulator
+# Smart Factory Lite - PLC Simulator Dockerfile
+# Modbus TCP PLC Simulator Container
+
 FROM python:3.9-slim
 
 # Set working directory
@@ -9,27 +11,34 @@ RUN apt-get update && apt-get install -y \
     gcc \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy requirements and install Python dependencies
+# Copy requirements first for better caching
 COPY phase-1-plc/requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt /app/requirements-base.txt
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt && \
+    pip install --no-cache-dir -r requirements-base.txt
 
 # Copy PLC simulator code
 COPY phase-1-plc/ /app/
 
-# Create logs directory
-RUN mkdir -p /app/logs
+# Create non-root user for security
+RUN useradd --create-home --shell /bin/bash plc_user && \
+    chown -R plc_user:plc_user /app
+USER plc_user
 
 # Expose Modbus TCP port
 EXPOSE 502
 
-# Set environment variables
+# Environment variables
 ENV PYTHONPATH=/app
-ENV MODBUS_HOST=0.0.0.0
-ENV MODBUS_PORT=502
+ENV PLC_HOST=0.0.0.0
+ENV PLC_PORT=502
+ENV LOG_LEVEL=INFO
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-  CMD python -c "import socket; s=socket.socket(); s.connect(('localhost', 502)); s.close()" || exit 1
+    CMD python -c "import socket; s=socket.socket(); s.settimeout(5); s.connect(('localhost', 502)); s.close()" || exit 1
 
-# Run PLC simulator
+# Default command
 CMD ["python", "modbus_plc_simulator.py"]

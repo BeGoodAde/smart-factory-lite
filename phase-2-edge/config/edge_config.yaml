@@ -1,115 +1,75 @@
-# Smart Factory Lite Edge Gateway Configuration
-# YAML configuration for IoT data collection and MQTT integration
+# Smart Factory Lite - Edge Gateway Configuration
+# YAML configuration file for IoT data collection and MQTT publishing
 
-# PLC Connection Settings
-plc:
-  host: "localhost"
-  port: 502
-  timeout: 5
-  retry_interval: 10
-  connection_retries: 3
+# PLC Configuration
+plc_host: "localhost"           # PLC hostname or IP address
+plc_port: 502                   # Modbus TCP port
+plc_poll_interval: 5            # Data collection interval in seconds
 
-# MQTT Broker Settings
-mqtt:
-  broker: "localhost"
-  port: 1883
-  keepalive: 60
-  client_id: "smart_factory_edge_gateway"
-  username: null  # Set if broker requires authentication
-  password: null  # Set if broker requires authentication
-  
-  # MQTT Topics
-  topics:
-    data: "factory/pump/data"
-    status: "factory/pump/status" 
-    commands: "factory/pump/command"
-    alerts: "factory/pump/alerts"
-    diagnostics: "factory/diagnostics"
+# MQTT Broker Configuration
+mqtt_broker: "localhost"        # MQTT broker hostname or IP
+mqtt_port: 1883                 # MQTT broker port
+mqtt_username: null             # MQTT username (null for no auth)
+mqtt_password: null             # MQTT password (null for no auth)
+mqtt_client_id: "smart_factory_edge_gateway"
+mqtt_keepalive: 60              # MQTT keepalive interval
 
-# Data Collection Settings
-data_collection:
-  interval: 5  # seconds between readings
-  batch_size: 10  # number of readings to batch before processing
-  enable_filtering: true
-  change_threshold: 0.1  # minimum change percentage to trigger update
-  enable_compression: false
-  data_retention_hours: 24
+# MQTT Topics
+mqtt_topic_data: "factory/pump/data"        # Main sensor data topic
+mqtt_topic_status: "factory/pump/status"    # Status summary topic
+mqtt_topic_command: "factory/pump/command"  # Command input topic
+mqtt_topic_alerts: "factory/pump/alerts"    # Alert notifications topic
 
-# Modbus Register Mapping
-registers:
-  # Holding Registers (Read/Write) 
-  holding:
-    pump_1_status: 0      # 0 = OFF, 1 = ON
-    pump_1_speed: 1       # Speed percentage (0-100)
-    pump_2_status: 2      # 0 = OFF, 1 = ON
-    pump_2_speed: 3       # Speed percentage (0-100)
-    system_mode: 4        # 0 = Manual, 1 = Auto
-    alarm_reset: 5        # Write 1 to reset alarms
-    
-  # Input Registers (Read Only)
-  input:
-    pump_1_temp: 10       # Temperature in Celsius * 10
-    pump_1_pressure: 11   # Pressure in bar * 100
-    pump_2_temp: 12       # Temperature in Celsius * 10
-    pump_2_pressure: 13   # Pressure in bar * 100
-    system_temp: 14       # System temperature * 10
-    flow_rate: 15         # Flow rate in L/min * 10
-    power_consumption: 16 # Power consumption in watts
-    alarm_status: 17      # Alarm status bit field
+# Data Processing Configuration
+data_buffer_size: 100           # Local data buffer size
+enable_data_validation: true    # Enable data range validation
+enable_local_storage: true      # Enable local data storage
 
-# Edge Processing Settings
-processing:
-  enable_analytics: true
-  enable_anomaly_detection: true
-  anomaly_threshold: 2.0  # standard deviations
-  enable_predictive_maintenance: false
-  
-  # Data validation
-  validation:
-    temperature_min: -20  # Celsius
-    temperature_max: 100  # Celsius
-    pressure_min: 0       # bar
-    pressure_max: 10      # bar
-    flow_rate_min: 0      # L/min
-    flow_rate_max: 200    # L/min
-
-# Alert Configuration
-alerts:
-  enable_alerts: true
-  alert_levels:
-    - name: "high_temperature"
-      condition: "temperature > 80"
-      severity: "warning"
-      cooldown: 300  # seconds
-    - name: "low_pressure"
-      condition: "pressure < 0.5"
-      severity: "critical"
-      cooldown: 60
-    - name: "pump_failure"
-      condition: "pump_status == 1 AND flow_rate < 5"
-      severity: "critical"
-      cooldown: 30
+# Quality of Service
+mqtt_qos: 1                     # MQTT QoS level (0, 1, or 2)
+mqtt_retain: false              # Retain messages on broker
 
 # Logging Configuration
-logging:
-  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
-  enable_file_logging: true
-  log_file: "logs/edge_gateway.log"
-  max_file_size: "10MB"
-  backup_count: 5
-  
-# Security Settings
-security:
-  enable_encryption: false
-  certificate_path: null
-  private_key_path: null
-  enable_authentication: false
-  api_key: null
+log_level: "INFO"               # Logging level (DEBUG, INFO, WARNING, ERROR)
+log_file: "edge_gateway.log"    # Log file path
 
-# Performance Settings
-performance:
-  max_concurrent_connections: 10
-  connection_pool_size: 5
-  timeout_seconds: 30
-  enable_compression: false
-  buffer_size: 1024
+# Alert Thresholds
+alert_thresholds:
+  high_temperature: 80.0        # Temperature alert threshold (°C)
+  high_vibration: 0.5           # Vibration alert threshold (mm/s)
+  low_quality: 90.0             # Quality score threshold (%)
+  high_pressure: 10.0           # Pressure alert threshold (bar)
+  low_flow_rate: 5.0            # Minimum flow rate (L/min)
+
+# Data Validation Ranges
+validation_ranges:
+  pump_temperature:
+    min: -40.0                  # Minimum temperature (°C)
+    max: 200.0                  # Maximum temperature (°C)
+  pump_pressure:
+    min: 0.0                    # Minimum pressure (bar)
+    max: 50.0                   # Maximum pressure (bar)
+  pump_speed:
+    min: 0                      # Minimum speed (RPM)
+    max: 5000                   # Maximum speed (RPM)
+  humidity:
+    min: 0.0                    # Minimum humidity (%)
+    max: 100.0                  # Maximum humidity (%)
+
+# Network Configuration
+network:
+  connection_timeout: 10        # Connection timeout (seconds)
+  retry_interval: 5             # Retry interval on failure (seconds)
+  max_retries: 3                # Maximum retry attempts
+
+# Production Environment Overrides
+# Uncomment and modify for production deployment
+#
+# production:
+#   plc_host: "192.168.1.100"
+#   mqtt_broker: "mqtt.factory.local"
+#   mqtt_port: 8883
+#   mqtt_username: "edge_gateway"
+#   mqtt_password: "secure_password"
+#   enable_ssl: true
+#   plc_poll_interval: 2
